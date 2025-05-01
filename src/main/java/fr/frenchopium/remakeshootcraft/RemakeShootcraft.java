@@ -3,6 +3,7 @@ package fr.frenchopium.remakeshootcraft;
 import fr.frenchopium.remakeshootcraft.enums.SState;
 import fr.frenchopium.remakeshootcraft.listeners.SPlayerListeners;
 import org.bukkit.Bukkit;
+import org.bukkit.event.Listener;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -19,7 +20,7 @@ public final class RemakeShootcraft extends JavaPlugin {
 
         Bukkit.getLogger().log(Level.INFO, "Le plugin RemakeShootcraft a été chargé avec succès");
         PluginManager pm = getServer().getPluginManager();
-        pm.registerEvent(new SPlayerListeners(this), this);
+        pm.registerEvents(new SPlayerListeners(this), this);
 
     }
 
