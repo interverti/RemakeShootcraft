@@ -1,4 +1,4 @@
-package fr.frenchopium.remakeshootcraft;
+package fr.frenchopium.remakeshootcraft.enums;
 
 public enum SState {
 
