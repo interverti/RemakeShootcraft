@@ -3,6 +3,7 @@ package fr.frenchopium.remakeshootcraft.tasks;
 import fr.frenchopium.remakeshootcraft.RemakeShootcraft;
 import fr.frenchopium.remakeshootcraft.enums.SState;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -29,6 +30,12 @@ public class SAutoStart extends BukkitRunnable {
         if (timer == 0){
             Bukkit.broadcastMessage("Lancement du jeu");
             main.setState(SState.PLAYING);
+
+            for(int i = 0; i < main.getPlayers().size(); i++){
+                Player player = main.getPlayers().get(i);
+                Location spawn = main.getPlayers().get(i).getLocation();
+                player.teleport(spawn);
+            }
             cancel();
         }
 

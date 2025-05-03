@@ -3,8 +3,11 @@ package fr.frenchopium.remakeshootcraft;
 import fr.frenchopium.remakeshootcraft.enums.SState;
 import fr.frenchopium.remakeshootcraft.listeners.SPlayerListeners;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -14,13 +17,18 @@ import java.util.logging.Level;
 
 public final class RemakeShootcraft extends JavaPlugin {
 
-    private List<Player> players = new ArrayList<>();
+    private final List<Player> players = new ArrayList<>();
+    List<Location> spawns = new ArrayList<>();
     private SState state;
 
     @Override
     public void onEnable() {
         // Plugin startup logic
         setState(SState.WAITING);
+
+        // Monde map shootcraft
+        World world = Bukkit.getWorld("shootcraft");
+        spawns.add(new Location(world, 0, 0, 0));
 
         Bukkit.getLogger().log(Level.INFO, "Le plugin RemakeShootcraft a été chargé avec succès");
         PluginManager pm = getServer().getPluginManager();
@@ -44,5 +52,9 @@ public final class RemakeShootcraft extends JavaPlugin {
 
     public List<Player> getPlayers(){
         return players;
+    }
+
+    public List<Location> getSpawns(){
+        return spawns;
     }
 }

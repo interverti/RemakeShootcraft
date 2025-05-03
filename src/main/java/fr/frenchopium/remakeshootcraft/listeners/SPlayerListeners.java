@@ -38,7 +38,7 @@ public class SPlayerListeners implements Listener {
 
         if(!main.getPlayers().contains(player)) main.getPlayers().add(player);
         player.setGameMode(GameMode.ADVENTURE);
-        event.setJoinMessage("§7[Shootcraft] " + player.getName() + "§7a rejoint la partie " + main.getPlayers().size()+"/"+Bukkit.getMaxPlayers());
+        event.setJoinMessage("§6[Shootcraft] " + player.getName() + "§7a rejoint la partie " + " " + main.getPlayers().size()+"/"+Bukkit.getMaxPlayers());
 
         if(main.isState(SState.WAITING) && main.getPlayers().size() == 2){
             SAutoStart start = new SAutoStart(main);
