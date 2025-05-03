@@ -28,7 +28,7 @@ public class SAutoStart extends BukkitRunnable {
         }
 
         if (timer == 0){
-            Bukkit.broadcastMessage("Lancement du jeu");
+            Bukkit.broadcastMessage("Lancement du jeu, super jump a partir de 15s de jeu");
             main.setState(SState.PLAYING);
 
             for(int i = 0; i < main.getPlayers().size(); i++){
@@ -36,6 +36,10 @@ public class SAutoStart extends BukkitRunnable {
                 Location spawn = main.getPlayers().get(i).getLocation();
                 player.teleport(spawn);
             }
+
+            SGameCycle cycle = new SGameCycle(main);
+            cycle.runTaskTimer(main, 0, 20);
+
             cancel();
         }
 
