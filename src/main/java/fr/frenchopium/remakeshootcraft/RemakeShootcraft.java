@@ -1,8 +1,10 @@
 package fr.frenchopium.remakeshootcraft;
 
 import fr.frenchopium.remakeshootcraft.enums.SState;
+import fr.frenchopium.remakeshootcraft.listeners.SDamageListeners;
 import fr.frenchopium.remakeshootcraft.listeners.SPlayerListeners;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -33,6 +35,7 @@ public final class RemakeShootcraft extends JavaPlugin {
         Bukkit.getLogger().log(Level.INFO, "Le plugin RemakeShootcraft a été chargé avec succès");
         PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(new SPlayerListeners(this), this);
+        pm.registerEvents(new SDamageListeners(this), this);
 
     }
 
@@ -56,5 +59,20 @@ public final class RemakeShootcraft extends JavaPlugin {
 
     public List<Location> getSpawns(){
         return spawns;
+    }
+
+    public void eliminate(Player player) {
+        if(players.contains(player)) players.remove(player);
+        player.setGameMode(GameMode.SPECTATOR);
+        player.sendMessage("Vous avez perdu");
+        checkWin();
+    }
+
+    public void checkWin() {
+        if(players.size() == 0){
+            Player winner = players.get(0);
+            Bukkit.broadcastMessage(winner.getName() + "a gagné la partie");
+            Bukkit.spigot().restart();
+        }
     }
 }

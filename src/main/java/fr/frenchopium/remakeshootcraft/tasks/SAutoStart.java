@@ -10,7 +10,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 public class SAutoStart extends BukkitRunnable {
 
     private int timer = 10;
-    private RemakeShootcraft main;
+    private final RemakeShootcraft main;
 
     public SAutoStart(RemakeShootcraft main){
         this.main = main;

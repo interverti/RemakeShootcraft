@@ -14,7 +14,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 public class SPlayerListeners implements Listener {
 
-    private RemakeShootcraft main;
+    private final RemakeShootcraft main;
 
     public SPlayerListeners(RemakeShootcraft main) {
         this.main = main;
@@ -50,6 +50,14 @@ public class SPlayerListeners implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event){
+
+        Player player = event.getPlayer();
+        if(main.getPlayers().contains(player)){
+            main.getPlayers().remove(player);
+        }
+
+        event.setQuitMessage("-" + player.getName());
+        main.checkWin();
 
     }
 }
