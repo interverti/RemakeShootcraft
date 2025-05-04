@@ -24,8 +24,7 @@ public class SPlayerListeners implements Listener {
     public void onJoin(PlayerJoinEvent event){
 
         Player player = event.getPlayer();
-        //TODO: Cordonnées
-        Location spawn = new Location(Bukkit.getWorld("world"), 0, 0, 0);
+        Location spawn = new Location(Bukkit.getWorld("world"), 0, 85, 0);
         player.teleport(spawn);
         player.getInventory().clear();
 
